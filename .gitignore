@@ -1,4 +1,4 @@
-HELP.md
+﻿HELP.md
 target/
 !.mvn/wrapper/maven-wrapper.jar
 !**/src/main/**/target/
@@ -33,3 +33,13 @@ build/
 .vscode/
 
 src/main/resources/application.properties
+.env
+.venv/
+__pycache__/
+.pytest_cache/
+.mypy_cache/
+
+backups/
+*.xlsx
+~$*.xlsx
+legacy-java/run.log

@@ -1,11 +1,16 @@
-FROM openjdk:17.0.2-jdk-slim-buster
+﻿FROM python:3.12-slim
 
-ARG JAR_FILE=target/novogor-app-0.0.1-SNAPSHOT.jar
+ENV PYTHONDONTWRITEBYTECODE=1
+ENV PYTHONUNBUFFERED=1
 
-COPY ${JAR_FILE} app.jar
+WORKDIR /app
+
+COPY requirements.txt .
+RUN pip install --no-cache-dir -r requirements.txt
+
+COPY app ./app
+COPY README.md .
 
 EXPOSE 8080
 
-ENTRYPOINT ["java","-jar","/app.jar"]
-
-CMD ["--restart=always"]
+CMD ["uvicorn", "app.main:app", "--host", "0.0.0.0", "--port", "8080"]

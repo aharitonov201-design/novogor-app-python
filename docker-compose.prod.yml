@@ -1,0 +1,21 @@
+﻿services:
+  app:
+    build: .
+    restart: unless-stopped
+    environment:
+      DATABASE_URL: ${DATABASE_URL}
+      BOT_TOKEN: ${BOT_TOKEN}
+      BOT_USERNAME: ${BOT_USERNAME}
+      BOT_PASSWORD: ${BOT_PASSWORD}
+      MAIL_HOST: ${MAIL_HOST}
+      MAIL_LOGIN: ${MAIL_LOGIN}
+      MAIL_PASSWORD: ${MAIL_PASSWORD}
+      URL_APP: ${URL_APP:-}
+      APP_HOST: ${APP_HOST:-0.0.0.0}
+      APP_PORT: ${APP_PORT:-8080}
+      MAIL_INTERVAL_SECONDS: ${MAIL_INTERVAL_SECONDS:-300}
+      KEEP_ALIVE_INTERVAL_SECONDS: ${KEEP_ALIVE_INTERVAL_SECONDS:-780}
+      IMAP_FOLDER: ${IMAP_FOLDER:-inbox}
+      TELEGRAM_MESSAGE_LIMIT: ${TELEGRAM_MESSAGE_LIMIT:-4096}
+    ports:
+      - "${APP_PORT:-8080}:8080"
